@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a10">
+<title>J.A.R.V.I.S.</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050a10;
+  color: #dffaff;
+  font-family: -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 24px 20px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #123442;
+  letter-spacing: 3px;
+}
+
+.status {
+  color: #00d9ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 65px 20px 30px;
+}
+
+h1 {
+  font-size: 27px;
+  letter-spacing: 7px;
+  font-weight: 300;
+}
+
+#orb {
+  width: 220px;
+  height: 220px;
+  border: 2px solid #00cfff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 45px 0 30px;
+  box-shadow: 0 0 25px #007b9c, inset 0 0 25px #007b9c;
+  animation: pulse 4s infinite ease-in-out;
+  position: relative;
+}
+
+#orb::before, #orb::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #008fb5;
+  border-radius: 50%;
+}
+
+#orb::before {
+  inset: 14px;
+  border-style: dashed;
+  animation: rotate 18s linear infinite;
+}
+
+#orb::after {
+  inset: 32px;
+  border-color: #00dfff;
+  box-shadow: 0 0 20px #00dfff;
+}
+
+.core {
+  width: 45px;
+  height: 45px;
+  background: #00dfff;
+  border-radius: 50%;
+  box-shadow: 0 0 35px #00dfff;
+  z-index: 1;
+}
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 45px #00dfff, inset 0 0 35px #007b9c; }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+#statusText {
+  color: #00dfff;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+#greeting {
+  color: #8baab6;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.chat {
+  width: 100%;
+  max-width: 500px;
+  margin-top: 45px;
+}
+
+#messages {
+  min-height: 70px;
+  max-height: 180px;
+  overflow-y: auto;
+  color: #b8e9f2;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.inputArea {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  background: #0c1822;
+  border: 1px solid #12617a;
+  border-radius: 12px;
+  padding: 15px;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  background: #062b3a;
+  border: 1px solid #00cfff;
+  color: #00dfff;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-size: 16px;
+}
+
+footer {
+  color: #52717c;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span>J.A.R.V.I.S.</span>
+  <span class="status">● ONLINE</span>
+</header>
+
+<main>
+  <div class="status">PERSONAL AI SYSTEM</div>
+
+  <h1>JARVIS</h1>
+
+  <div id="orb">
+    <div class="core"></div>
+  </div>
+
+  <div id="statusText">SYSTEM READY</div>
+
+  <p id="greeting">Good evening, Sir.<br>How may I assist you?</p>
+
+  <section class="chat">
+    <div id="messages"></div>
+
+    <div class="inputArea">
+      <input id="question" placeholder="Speak to JARVIS..." />
+      <button onclick="sendMessage()">➤</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  J.A.R.V.I.S. PERSONAL ASSISTANT · V1.0
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+
+  if (!input.value.trim()) return;
+
+  messages.innerHTML +=
+    "<p><span style='color:#00dfff'>SIR:</span> " +
+    escapeHTML(input.value) + "</p>";
+
+  messages.innerHTML +=
+    "<p style='color:#7399a5'>JARVIS: Interface initialized. AI connection pending, Sir.</p>";
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+</script>
+
+</body>
+</html>
