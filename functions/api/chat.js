@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!response.ok) {
       return Response.json(
-        { error: "AI service unavailable" },
+        { error: "Groq HTTP-Fehler: " + response.status },
         { status: 502 }
       );
     }
