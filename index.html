@@ -217,15 +217,15 @@ async function sendMessage() {
 
   try {
     const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: message,
-        password: password
-      })
-    });
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer " + password
+  },
+  body: JSON.stringify({
+    message: message
+  })
+});
 
     const data = await response.json();
 
