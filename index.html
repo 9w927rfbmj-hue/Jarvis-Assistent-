@@ -194,23 +194,53 @@ footer {
 </footer>
 
 <script>
-function sendMessage() {
+async function sendMessage() {
   const input = document.getElementById("question");
   const messages = document.getElementById("messages");
+  const message = input.value.trim();
 
-  if (!input.value.trim()) return;
+  if (!message) return;
+
+  const password = prompt("JARVIS access password:");
+  if (!password) return;
 
   messages.innerHTML +=
-    "<p><span style='color:#00dfff'>SIR:</span> " +
-    escapeHTML(input.value) + "</p>";
-
-  messages.innerHTML +=
-    "<p style='color:#7399a5'>JARVIS: Interface initialized. AI connection pending, Sir.</p>";
+    "<p style='color:#00dfff'>SIR: " +
+    escapeHTML(message) + "</p>";
 
   input.value = "";
+
+  const status = document.createElement("p");
+  status.style.color = "#7399a5";
+  status.textContent = "JARVIS: Processing...";
+  messages.appendChild(status);
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: message,
+        password: password
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Connection error");
+    }
+
+    status.textContent = "JARVIS: " + data.reply;
+
+  } catch (error) {
+    status.textContent = "JARVIS: " + error.message;
+  }
+
   messages.scrollTop = messages.scrollHeight;
 }
-
 function escapeHTML(text) {
   return text.replace(/[&<>"']/g, char => ({
     "&": "&amp;",
